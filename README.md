@@ -32,6 +32,8 @@ Colors the prompt boxes while you type, so weights, LoRAs, wildcards, prompt edi
 - **Every prompt box** - prompt and negative prompt of txt2img, img2img and Hires. fix
 - **Tag categories** - with TagComplete Neo or Prompt Studio Neo installed, tags take the colors of their category
 
+Full version history: [Changelog](https://github.com/eduardoabreu81/sd-prompt-highlight/wiki/Changelog) on the wiki.
+
 ---
 
 ## 🎨 What gets colored

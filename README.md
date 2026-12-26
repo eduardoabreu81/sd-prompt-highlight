@@ -1,0 +1,147 @@
+# 🖍️ Prompt Highlight for Forge Neo
+
+<div align="center">
+
+[![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
+[![Version](https://img.shields.io/badge/Version-0.1.0-brightgreen)](https://github.com/eduardoabreu81/sd-prompt-highlight)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
+
+</div>
+
+Colors the prompt boxes while you type, so weights, LoRAs, wildcards, prompt editing and comments stand out, and a bracket you forgot to close is underlined.
+
+![Prompt box in the dark theme](images/dark.png)
+
+![Prompt box in the light theme](images/light.png)
+
+> [!Important]
+> Only the colors change. The prompt box is still the WebUI's own: typing, undo, copy and paste, autocomplete and the text sent to the model stay as they were.
+
+---
+
+## 🆕 What's New
+
+### v0.1.0 - First Release
+
+- **Syntax colored as you type** - weights, prompt editing, `BREAK` / `AND`, LoRAs, wildcards, variants, comments and unmatched brackets
+- **Weights you can see** - the text is shaded by its final weight, nested brackets included
+- **Every prompt box** - prompt and negative prompt of txt2img, img2img and Hires. fix
+- **Tag categories** - with TagComplete Neo or Prompt Studio Neo installed, tags take the colors of their category
+
+---
+
+## 🎨 What gets colored
+
+| In the prompt | Example |
+| :--- | :--- |
+| **Weight** | `(golden hour light:1.3)`, `(soft rim light)`, `[blurry crowd]` |
+| **Prompt editing and alternation** | `[oak forest:snowy peaks:0.5]`, `[red\|blue]` |
+| **Keywords** | `BREAK`, `AND` |
+| **Extra networks** | `<lora:watercolor_style:0.8>`, with the name and the number in their own colors |
+| **Wildcards** | `__hair_style__` |
+| **Variants** | `{2$$silk\|velvet\|0.5::linen}` |
+| **Comments** | `# text`, `// text`, `/* text */` |
+| **Unmatched bracket** | `((glowing lanterns:1.8), paper boats` |
+
+On reForge, a `/* */` comment only works at the start of a line.
+
+The shade behind the text follows the weight the WebUI will use: warm above 1, cool below 1, and stronger the further it is from 1.
+
+---
+
+## 🏷️ Tag categories
+
+With [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) or [Prompt Studio Neo](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo) installed, tags are also colored by category (character, artist, copyright...), with the tag list and the colors set there. The list is loaded the first time their autocomplete is used, so tags may stay uncolored until then.
+
+![Tags colored by category](images/tags.png)
+
+Both extensions also have these colors built in, as their **Live Tag Colorizer** (off by default), so you do not need Prompt Highlight next to them. With more than one installed, only one colors the boxes, and the settings of Prompt Highlight are the ones used.
+
+With an older version of either, whose colorizer works on its own, Prompt Highlight stays off while that colorizer is on: update that extension, or turn its colorizer off in Settings.
+
+---
+
+## 📦 Installation
+
+1. Open Forge Neo or reForge and go to **Extensions** → **Install from URL**
+2. Paste:
+
+```text
+https://github.com/eduardoabreu81/sd-prompt-highlight
+```
+
+3. Click **Install** and restart the WebUI
+
+---
+
+## ⚙️ Settings
+
+In **Settings** → **Prompt Highlight**:
+
+| Setting | Default | What it does |
+| :--- | :--- | :--- |
+| **Color the prompt boxes** | on | Turns the whole extension on or off |
+| **Color the syntax** | on | Colors for everything in the table above |
+| **Shade the text by its weight** | on | The warm and cool shades |
+| **Color tags by category** | on | Needs TagComplete Neo or Prompt Studio Neo |
+| **Custom colors (JSON)** | empty | Your own colors, see below |
+
+Changes show up as soon as you click **Apply settings**.
+
+### Custom colors
+
+List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
+
+```json
+{
+  "keyword": "#ff5fa2",
+  "number": ["#ffab70", "#a84300"]
+}
+```
+
+Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`.
+
+---
+
+## 🔍 How it works
+
+A read-only layer sits behind each prompt box and draws the colored text, while the box keeps its text transparent and its caret visible. The layer never writes to the box. Weights and comments are read by the same rules as Forge Neo, including its **Emphasis mode** and prompt comments settings. No WebUI file is modified.
+
+**Not covered:** prompt boxes of other extensions, such as ADetailer.
+
+---
+
+## 🧪 Tests
+
+```bash
+node --test
+```
+
+---
+
+## 🙏 Credits
+
+The code here is my own, but two extensions gave me the idea of highlighting the syntax and of shading the text by weight:
+
+- **[sd-webui-syntax-highlighting](https://github.com/sasivelos/sd-webui-syntax-highlighting)** by sasivelos
+- **[sd-webui-prompt-highlight](https://github.com/a2569875/sd-webui-prompt-highlight)** by a2569875
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
+
+---
+
+<div align="center">
+
+Made with ❤️ for the Stable Diffusion community
+
+**[Report Bug](https://github.com/eduardoabreu81/sd-prompt-highlight/issues)** • **[Request Feature](https://github.com/eduardoabreu81/sd-prompt-highlight/issues)** • **[☕ Ko-fi](https://ko-fi.com/eduardoabreu81)**
+
+</div>

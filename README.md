@@ -83,6 +83,19 @@ https://github.com/eduardoabreu81/sd-prompt-highlight
 
 ---
 
+## 🖌️ Color menu
+
+The palette button in the row of icons below **Generate** opens a menu with the colors:
+
+- **Ready-made palettes** - Default, High contrast and Color-blind friendly, each with colors for the dark and the light theme
+- **A color picker for each item** - the shades of the weights included, and the prompt changes while you pick
+- **The theme you are using** - a color you pick is for the current theme, the other one keeps its own
+- **Easy to undo** - ↺ takes one item back to the color of the palette, **Reset colors** takes them all
+
+It saves by itself, and each palette remembers the colors you picked in it.
+
+---
+
 ## ⚙️ Settings
 
 In **Settings** → **Prompt Highlight**:
@@ -93,13 +106,13 @@ In **Settings** → **Prompt Highlight**:
 | **Color the syntax** | on | Colors for everything in the table above |
 | **Shade the text by its weight** | on | The warm and cool shades |
 | **Color tags by category** | on | Needs TagComplete Neo or Prompt Studio Neo |
-| **Custom colors (JSON)** | empty | Your own colors, see below |
+| **Custom colors (JSON)** | empty | Another way to change the colors, see below |
 
 Changes show up as soon as you click **Apply settings**.
 
-### Custom colors
+### Custom colors as JSON
 
-List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
+The [color menu](#%EF%B8%8F-color-menu) is the easy way. The JSON changes the starting colors of its Default palette, and a color picked in the menu goes over it. List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
 
 ```json
 {
@@ -108,7 +121,7 @@ List only the ones you want to change. Each takes one color, or a pair for the d
 }
 ```
 
-Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`.
+Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`, `weight_up`, `weight_down`.
 
 ---
 

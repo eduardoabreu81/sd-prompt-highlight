@@ -60,7 +60,7 @@ The shade behind the text follows the weight the WebUI will use: warm above 1, c
 
 ## 🏷️ Tag categories
 
-With [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) or [Prompt Studio Neo](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo) installed, tags are also colored by category (character, artist, copyright...), with the tag list and the colors set there. The list is loaded the first time their autocomplete is used, so tags may stay uncolored until then.
+With [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) or [Prompt Studio Neo](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo) installed, tags are also colored by category (character, artist, copyright...), with the tag list set there. Their colors are in the [color menu](#%EF%B8%8F-color-menu). The list is loaded the first time their autocomplete is used, so tags may stay uncolored until then.
 
 ![Tags colored by category](images/tags.png)
 
@@ -87,8 +87,9 @@ https://github.com/eduardoabreu81/sd-prompt-highlight
 
 The palette button in the row of icons below **Generate** opens a menu with the colors:
 
-- **Ready-made palettes** - Default, High contrast and Color-blind friendly, each with colors for the dark and the light theme
-- **A color picker for each item** - the shades of the weights included, and the prompt changes while you pick
+- **Pick each color** - with the color picker, or by typing it as `#0b66b0` or as RGB (`11, 102, 176`). The prompt changes while you pick
+- **Tag categories too** - with TagComplete Neo or Prompt Studio Neo installed, the categories of your tag list (artist, character, copyright...) are in the menu, and the autocomplete suggestions take the same colors
+- **High contrast** - a second palette, easier to read, for the dark and the light theme
 - **The theme you are using** - a color you pick is for the current theme, the other one keeps its own
 - **Easy to undo** - ↺ takes one item back to the color of the palette, **Reset colors** takes them all
 
@@ -121,7 +122,7 @@ The [color menu](#%EF%B8%8F-color-menu) is the easy way. The JSON changes the st
 }
 ```
 
-Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`, `weight_up`, `weight_down`.
+Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`, `weight_up`, `weight_down`, `embedding`.
 
 ---
 

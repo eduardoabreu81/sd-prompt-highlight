@@ -72,6 +72,27 @@ test("comments match what Forge removes", () => {
     assert.equal(kindOf("a # b", "a # b", { comments: false }), "text");
 });
 
+test("hex colors", () => {
+    const moss = JSON.stringify({ summary: { palette: ["#D23A2F", "#fff"] }, items: [] }, null, 1);
+    const ming = JSON.stringify({ layers: [{ color: "#1F3A5F" }] });
+    const layouts = ["moss", "ming"];
+    // Forge cuts at any #, so outside a layout the color does not reach the model
+    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress"), "comment");
+    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress", { layouts }), "comment");
+    // comments turned off in Settings
+    assert.equal(kindOf("a #D23A2F dress", "#D23A2F", { comments: false }), "hex");
+    assert.equal(kindOf("a #1girl, #abcd", "#abcd", { comments: false }), "text");
+    // layouts, only with their extension
+    assert.equal(kindOf(moss, "#D23A2F", { layouts }), "hex");
+    assert.equal(kindOf(moss, "#fff", { layouts }), "hex");
+    assert.equal(kindOf("<lora:a:1>\n" + moss, "#fff", { layouts }), "hex");
+    assert.equal(kindOf(ming, "#1F3A5F", { layouts }), "hex");
+    assert.equal(parse(moss).some((t) => t.kind === "hex"), false);
+    assert.equal(parse(moss, { layouts: ["ming"] }).some((t) => t.kind === "hex"), false);
+    assert.equal(parse('{"a": "#D23A2F"}', { layouts }).some((t) => t.kind === "hex"), false);
+    assert.equal(parse('{"summary": {"a": "#D23A2F"', { layouts }).some((t) => t.kind === "hex"), false);
+});
+
 test("wildcards and variants", () => {
     assert.equal(kindOf("__hair_style__, __color__", "__hair_style__"), "wildcard");
     assert.equal(kindOf("__hair_style__, __color__", "__color__"), "wildcard");

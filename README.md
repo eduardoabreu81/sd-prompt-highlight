@@ -47,9 +47,12 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/sd-prompt-hi
 | **Wildcards** | `__hair_style__` |
 | **Variants** | `{2$$silk\|velvet\|0.5::linen}` |
 | **Comments** | `# text`, `// text`, `/* text */` |
+| **Hex colors** | `#D23A2F`, painted in its own color, when it reaches the model (see below) |
 | **Unmatched bracket** | `((glowing lanterns:1.8), paper boats` |
 
 On reForge, a `/* */` comment only works at the start of a line.
+
+The WebUI cuts the prompt at every `#`, with or without a space after it, so a hex color is normally shown as a comment too. It is shown as a color when the model really gets it: in a JSON layout with [MOSS-Image](https://github.com/eduardoabreu81/moss-image-forge-neo) or [Ming-Image](https://github.com/eduardoabreu81/ming-image-forge-neo) installed, or on Forge Neo with **Remove Comments from Prompts** off in Settings.
 
 The shade behind the text follows the weight the WebUI will use: warm above 1, cool below 1, and stronger the further it is from 1.
 

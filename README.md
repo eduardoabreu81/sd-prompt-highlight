@@ -89,11 +89,11 @@ The palette button in the row of icons below **Generate** opens a menu with the 
 
 - **Pick each color** - with the color picker, or by typing it as `#0b66b0` or as RGB (`11, 102, 176`). The prompt changes while you pick
 - **Tag categories too** - with TagComplete Neo or Prompt Studio Neo installed, the categories of your tag list (artist, character, copyright...) are in the menu, and the autocomplete suggestions take the same colors
-- **High contrast** - a second palette, easier to read, for the dark and the light theme
-- **The theme you are using** - a color you pick is for the current theme, the other one keeps its own
-- **Easy to undo** - ↺ takes one item back to the color of the palette, **Reset colors** takes them all
+- **Dark and Light** - each one has its own colors, and the two buttons at the top let you edit either, whatever theme the WebUI is in
+- **Your own themes** - **Save as…** keeps your colors under a name, up to 20 of them, and you change from one to another in the list. Default and High contrast are ready-made
+- **Easy to undo** - ↺ takes one item back to its first color, **Reset colors** takes them all
 
-It saves by itself, and each palette remembers the colors you picked in it.
+It saves by itself, without **Apply settings**.
 
 ---
 
@@ -113,7 +113,7 @@ Changes show up as soon as you click **Apply settings**.
 
 ### Custom colors as JSON
 
-The [color menu](#%EF%B8%8F-color-menu) is the easy way. The JSON changes the starting colors of its Default palette, and a color picked in the menu goes over it. List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
+The [color menu](#%EF%B8%8F-color-menu) is the easy way. The JSON changes the starting colors of the Default theme, and a color picked in the menu goes over it. List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
 
 ```json
 {

@@ -48,9 +48,10 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/sd-prompt-hi
 | **Extra networks** | `<lora:watercolor_style:0.8>`, with the name and the number in their own colors |
 | **Wildcards** | `__hair_style__` |
 | **Variants** | `{2$$silk\|velvet\|0.5::linen}` |
-| **Comments** | `# text`, `// text`, `/* text */` |
+| **Comments** | `# text`, `// text`, `/* text */`, each with its own color if you want |
 | **Hex colors** | `#D23A2F`, painted in its own color, when it reaches the model (see below) |
 | **Unmatched bracket** | `((glowing lanterns:1.8), paper boats` |
+| **Your own words** | any word or character you add to the [color menu](#%EF%B8%8F-color-menu), such as `,` |
 
 On reForge, a `/* */` comment only works at the start of a line.
 
@@ -91,9 +92,11 @@ The palette button in the row of icons below **Generate** opens a menu with the 
 
 - **Pick each color** - with the color picker, or by typing it as `#0b66b0` or as RGB (`11, 102, 176`). The prompt changes while you pick
 - **Tag categories too** - with TagComplete Neo or Prompt Studio Neo installed, the categories of your tag list (artist, character, copyright...) are in the menu, and the autocomplete suggestions take the same colors
+- **One color for each kind of comment** - `#`, `//` and `/* */` are separate items, so the color tells which one turned a line off
+- **My words** - type a word, a phrase or a single character, such as the comma, click **Add** and pick its color. Only whole words are colored, in upper or lower case, and the color goes over the one of the tag. Text inside a comment stays as it is. Each theme has its own list, up to 50
 - **Dark and Light** - each one has its own colors, and the two buttons at the top let you edit either, whatever theme the WebUI is in
 - **Your own themes** - **Save as…** keeps your colors under a name, up to 20 of them, and you change from one to another in the list. Default and High contrast are ready-made
-- **Easy to undo** - ↺ takes one item back to its first color, **Reset colors** takes them all
+- **Easy to undo** - ↺ takes one item back to its first color, **Reset colors** takes them all and empties **My words**
 
 It saves by itself, without **Apply settings**.
 
@@ -124,7 +127,7 @@ The [color menu](#%EF%B8%8F-color-menu) is the easy way. The JSON changes the st
 }
 ```
 
-Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`, `weight_up`, `weight_down`, `embedding`.
+Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`, `weight_up`, `weight_down`, `embedding`. `comment` is for the three kinds of comment together; `comment_hash`, `comment_slash` and `comment_block` set one of them.
 
 ---
 

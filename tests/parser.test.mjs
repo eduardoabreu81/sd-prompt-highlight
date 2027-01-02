@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 await import("../javascript/phnParser.js");
-const { parse } = globalThis.phnParser;
+const { parse, findWords } = globalThis.phnParser;
 
 const show = (text, options) =>
     parse(text, options).map((t) => [t.kind, text.slice(t.start, t.end)]);
@@ -63,13 +63,32 @@ test("extra networks", () => {
 });
 
 test("comments match what Forge removes", () => {
-    assert.equal(kindOf("a, # note, (b", "# note, (b"), "comment");
+    assert.equal(kindOf("a, # note, (b", "# note, (b"), "comment_hash");
     assert.equal(kindOf("a // note\nb", "b"), "text");
-    assert.equal(kindOf("a /* x\ny */ b", "/* x\ny */"), "comment");
+    assert.equal(kindOf("a /* x\ny */ b", "/* x\ny */"), "comment_block");
     // the block is removed first, so the line comment goes on after it
-    assert.ok(parse("# /* a \n b */ c").every((t) => t.kind === "comment"));
+    assert.ok(parse("# /* a \n b */ c").every((t) => t.kind.startsWith("comment_")));
     assert.equal(kindOf("a /* open", "a /* open"), "text");
     assert.equal(kindOf("a # b", "a # b", { comments: false }), "text");
+});
+
+test("each kind of comment has its own name", () => {
+    assert.equal(kindOf("a // note\nb", "// note"), "comment_slash");
+    // the first mark of the line is the one that counts
+    assert.deepEqual(show("# a // b\n// c # d"), [["comment_hash", "# a // b"], ["separator", "\n"], ["comment_slash", "// c # d"]]);
+    assert.deepEqual(show("// a /* b */ c"), [["comment_slash", "// a "], ["comment_block", "/* b */"], ["comment_slash", " c"]]);
+});
+
+test("words of the user", () => {
+    const find = (text, ...words) => findWords(text, words).map((m) => [text.slice(m.start, m.end), words[m.index]]);
+    assert.deepEqual(find("a, b", ","), [[",", ","]]);
+    assert.deepEqual(find("red, Red, redder, infrared, dark_red", "red"), [["red", "red"], ["Red", "red"]]);
+    assert.deepEqual(find("red dress, red", "red", "red dress"), [["red dress", "red dress"], ["red", "red"]]);
+    assert.deepEqual(find("long_hair, long hair", "long hair").length, 2);
+    assert.deepEqual(find("miku \\(vocaloid\\)", "miku (vocaloid)").length, 1);
+    assert.deepEqual(find("c\u00e9u, c\u00e9us", "c\u00e9u").length, 1);
+    for (const c of ".*+?^$|\\/()[]{}-:#") assert.deepEqual(find("a " + c + " b", c), [[c, c]], c);
+    assert.deepEqual(find("a, b"), []);
 });
 
 test("hex colors", () => {
@@ -77,8 +96,8 @@ test("hex colors", () => {
     const ming = JSON.stringify({ layers: [{ color: "#1F3A5F" }] });
     const layouts = ["moss", "ming"];
     // Forge cuts at any #, so outside a layout the color does not reach the model
-    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress"), "comment");
-    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress", { layouts }), "comment");
+    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress"), "comment_hash");
+    assert.equal(kindOf("a #D23A2F dress", "#D23A2F dress", { layouts }), "comment_hash");
     // comments turned off in Settings
     assert.equal(kindOf("a #D23A2F dress", "#D23A2F", { comments: false }), "hex");
     assert.equal(kindOf("a #1girl, #abcd", "#abcd", { comments: false }), "text");

@@ -5,7 +5,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/sd-prompt-highlight)
+[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/sd-prompt-highlight)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
@@ -25,14 +25,12 @@ Colors the prompt boxes while you type, so weights, LoRAs, wildcards, prompt edi
 
 ## 🆕 What's New
 
-### v0.2.0 - Color Menu
+### v0.3.0 - Comment Colors And My Words
 
-- **A menu to pick the colors** - a palette button below **Generate** opens it. Use the color picker, or type the color as `#0b66b0` or as RGB, and the prompt changes while you pick. No JSON needed ([#1](https://github.com/eduardoabreu81/sd-prompt-highlight/issues/1), thanks to [@flux-error-man](https://github.com/flux-error-man))
-- **Everything is in it** - the syntax, the shades of the weights and, with [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) or [Prompt Studio Neo](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo) installed, the tag categories
-- **Dark and Light** - each one has its own colors, and you can edit either at any time
-- **Save your themes** - keep your colors under a name and change from one to another. Default and High contrast come ready
-- **Saved by itself** - no **Apply settings**, and the colors you already have in the JSON are still used
-- **Hex colors in layouts** - in a JSON layout for [MOSS-Image](https://github.com/eduardoabreu81/moss-image-forge-neo) or [Ming-Image](https://github.com/eduardoabreu81/ming-image-forge-neo), `#D23A2F` is painted in its own color instead of looking like a comment. In any other prompt the WebUI still cuts the text at `#`, and it is shown that way
+- **A color for each kind of comment** - `#`, `//` and `/* */` are now separate items in the color menu. Pick a color for each, and you see at a glance which one turned a line off ([#1](https://github.com/eduardoabreu81/sd-prompt-highlight/issues/1), thanks to [@flux-error-man](https://github.com/flux-error-man))
+- **My words** - add any word, phrase or single character to the color menu, such as the comma, and pick its color. It goes over the color of the tag, and only whole words are colored, in upper or lower case
+- **A list for each theme** - your words are saved with the theme, up to 50 in each, with their own dark and light colors
+- **Your colors are kept** - if you had picked a color for comments, the three kinds start with it
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/sd-prompt-highlight/wiki/Changelog) on the wiki.
 
